@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foldable Jeans Organizer for Closet - Premium Storage Solution</title>
+    <meta name="description" content="Organize your closet effortlessly with our premium Foldable Jeans Organizer. Buy 1 Get 1 Free offer! Limited time only.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        black: '#000000',
+                        charcoal: '#36454f',
+                        gold: '#d4af37',
+                        champagne: '#f7e7ce',
+                        white: '#ffffff',
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Roboto', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #36454f;
+            overflow-x: hidden;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(54,69,79,0.8) 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .price-badge {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(15deg);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .btn-gold {
+            background: linear-gradient(45deg, #d4af37 0%, #f7e7ce 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+        .gallery-item {
+            transition: all 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .testimonial-card {
+            transition: all 0.3s ease;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        .sticky-cta {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .countdown-box {
+            background: linear-gradient(45deg, #36454f 0%, #000000 100%);
+        }
+        .order-form-container {
+            background: linear-gradient(135deg, rgba(247, 231, 206, 0.9) 0%, rgba(255, 255, 255, 0.95) 100%);
+        }
+        .guarantee-badge {
+            position: relative;
+            padding-left: 40px;
+        }
+        .guarantee-badge::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            background-color: #d4af37;
+            border-radius: 50%;
+        }
+        .guarantee-badge::after {
+            content: "✓";
+            position: absolute;
+            left: 7px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navigation -->
+    <nav class="bg-black text-white py-4 px-6 shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold font-heading flex items-center">
+                <i data-feather="box" class="mr-2 text-gold"></i>
+                JeansOrganizer
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#features" class="hover:text-gold transition">Features</a>
+                <a href="#gallery" class="hover:text-gold transition">Gallery</a>
+                <a href="#testimonials" class="hover:text-gold transition">Reviews</a>
+                <a href="#offer" class="hover:text-gold transition">Special Offer</a>
+            </div>
+            <a href="#order" class="btn-gold text-black font-bold py-2 px-6 rounded-full hidden md:block">ORDER NOW</a>
+            <button class="md:hidden focus:outline-none" id="menu-toggle">
+                <i data-feather="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-charcoal w-full absolute left-0 mt-4 py-4 px-6" id="mobile-menu">
+            <a href="#features" class="block py-2 hover:text-gold transition">Features</a>
+            <a href="#gallery" class="block py-2 hover:text-gold transition">Gallery</a>
+            <a href="#testimonials" class="block py-2 hover:text-gold transition">Reviews</a>
+            <a href="#offer" class="block py-2 hover:text-gold transition">Special Offer</a>
+            <a href="#order" class="btn-gold text-black font-bold py-2 px-6 rounded-full mt-4 inline-block">ORDER NOW</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center bg-cover bg-center" style="background-image: url('https://cdn.hotishop.com/image/5c748a57dbb03f2ab3a82b8e8e9dfc328eedf42e.gif');">
+        <div class="hero-gradient absolute inset-0"></div>
+        <div class="container mx-auto px-6 relative z-10 text-center text-white" data-aos="fade-up">
+            <h1 class="text-4xl md:text-6xl font-bold font-heading mb-4">Foldable Jeans Organizer</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Revolutionize your closet space with our premium foldable organizer</p>
+            
+            <div class="glass-card inline-block p-6 rounded-lg mb-8">
+                <div class="flex items-center justify-center space-x-4">
+                    <div class="text-center">
+                        <span class="line-through text-lg">Rp 230.000</span>
+                        <p class="text-3xl font-bold text-gold">Rp 188.000</p>
+                    </div>
+                    <div class="bg-gold text-black font-bold py-1 px-3 rounded-full text-sm">
+                        BUY 1 GET 1 FREE
+                    </div>
+                </div>
+            </div>
+            
+            <a href="#order" class="btn-gold text-black font-bold py-3 px-8 rounded-full text-lg inline-block mb-8">ORDER NOW <i data-feather="arrow-right" class="ml-2 inline"></i></a>
+            
+            <div class="flex flex-wrap justify-center gap-4 mt-8">
+                <div class="flex items-center">
+                    <i data-feather="check-circle" class="text-gold mr-2"></i>
+                    <span>Free Shipping</span>
+                </div>
+                <div class="flex items-center">
+                    <i data-feather="check-circle" class="text-gold mr-2"></i>
+                    <span>30-Day Guarantee</span>
+                </div>
+                <div class="flex items-center">
+                    <i data-feather="check-circle" class="text-gold mr-2"></i>
+                    <span>Premium Quality</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Product Features -->
+    <section id="features" class="py-12 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h2 class="text-2xl md:text-3xl font-bold font-heading mb-2">Key Features</h2>
+                <p class="text-gray-600 max-w-xl mx-auto">Simple, effective organization</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                <div class="flex items-start space-x-4" data-aos="fade-up">
+                    <div class="text-gold mt-1">
+                        <i data-feather="check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-medium">Space Saving</h3>
+                        <p class="text-sm text-gray-600">Folds flat when not in use</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-gold mt-1">
+                        <i data-feather="check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-medium">Quick Access</h3>
+                        <p class="text-sm text-gray-600">Pull one pair without disturbing others</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-gold mt-1">
+                        <i data-feather="check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-medium">Premium Materials</h3>
+                        <p class="text-sm text-gray-600">Durable and protective</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start space-x-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-gold mt-1">
+                        <i data-feather="check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-medium">Versatile</h3>
+                        <p class="text-sm text-gray-600">Works for jeans and other clothing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Gallery -->
+    <section id="gallery" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold font-heading mb-4">See It In Action</h2>
+                <p class="text-lg max-w-2xl mx-auto">Discover how our organizer can transform your closet space</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="gallery-item overflow-hidden rounded-lg shadow-md" data-aos="zoom-in">
+                    <img src="https://cdn.hotishop.com/image/8ffb1864ebe6c96adbe95b1d22a294de99c3136c-700.jpeg" alt="Jeans Organizer in closet" class="w-full h-auto object-cover">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://cdn.hotishop.com/image/e138210c7df435b436f4edc06c5fc317704425fd-600.jpeg" alt="Jeans Organizer folded view" class="w-full h-auto object-cover">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://cdn.hotishop.com/image/194ddec9f9c7a79ef27ff0f4d49e32379f60ba7d-600.jpeg" alt="Jeans Organizer with clothes" class="w-full h-auto object-cover">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://cdn.hotishop.com/image/d02e91ab70d90cfc5e2ace17b6a306477f525134-600.jpeg" alt="Jeans Organizer side view" class="w-full h-auto object-cover">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="https://cdn.hotishop.com/image/2ac39e8070b65c3fa5c1f32cd6dc66d6d5864ff3-600.jpeg" alt="Jeans Organizer in use" class="w-full h-auto object-cover">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-md" data-aos="zoom-in" data-aos-delay="500">
+                    <img src="https://cdn.hotishop.com/image/38f1527cfe188a2599154d7c8cf4f1a9ecb345f3-600.jpeg" alt="Jeans Organizer compact design" class="w-full h-auto object-cover">
+                </div>
+            </div>
+            
+            <div class="mt-12 text-center" data-aos="fade-up">
+                <div class="inline-block overflow-hidden rounded-lg shadow-lg">
+                    <img src="https://cdn.hotishop.com/image/5c748a57dbb03f2ab3a82b8e8e9dfc328eedf42e.gif" alt="Jeans Organizer demonstration" class="w-full max-w-2xl mx-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Special Offer -->
+    <section id="offer" class="py-16 bg-charcoal text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold font-heading mb-4">Limited Time Special Offer</h2>
+                <p class="text-lg max-w-2xl mx-auto">Don't miss this exclusive deal - available for a short time only!</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto bg-black bg-opacity-30 rounded-xl overflow-hidden" data-aos="fade-up">
+                <div class="md:flex">
+                    <div class="md:w-1/2 p-8 md:p-12">
+                        <div class="flex items-center mb-6">
+                            <div class="text-4xl font-bold font-heading text-gold">BUY 1</div>
+                            <div class="mx-4 text-2xl">+</div>
+                            <div class="text-4xl font-bold font-heading text-gold">GET 1 FREE</div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <div class="flex items-end mb-2">
+                                <span class="text-2xl line-through opacity-70 mr-4">Rp 230.000</span>
+                                <span class="text-4xl font-bold text-gold">Rp 188.000</span>
+                            </div>
+                            <p class="text-sm opacity-80">+ Free Shipping</p>
+                        </div>
+                        
+                        <div class="countdown-box p-4 rounded-lg mb-8">
+                            <h4 class="text-center font-bold mb-2">OFFER ENDS IN:</h4>
+                            <div class="flex justify-center space-x-2" id="countdown">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold" id="hours">00</div>
+                                    <div class="text-xs">HOURS</div>
+                                </div>
+                                <div class="text-2xl">:</div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold" id="minutes">00</div>
+                                    <div class="text-xs">MINUTES</div>
+                                </div>
+                                <div class="text-2xl">:</div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold" id="seconds">00</div>
+                                    <div class="text-xs">SECONDS</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="guarantee-badge">
+                                <span>30-Day Money Back Guarantee</span>
+                            </div>
+                            <div class="guarantee-badge">
+                                <span>Free Shipping Nationwide</span>
+                            </div>
+                            <div class="guarantee-badge">
+                                <span>Secure Payment Options</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/2 bg-white bg-opacity-10 p-8 md:p-12 flex items-center">
+                        <div class="relative w-full">
+                            <img src="https://cdn.hotishop.com/image/0634a832944a4de451419481c56db4d6adb25878.jpeg" alt="Foldable Jeans Organizer" class="w-full rounded-lg shadow-xl">
+                            <div class="price-badge bg-gold text-black font-bold">
+                                <div class="text-center">
+                                    <div class="text-xs">SAVE</div>
+                                    <div class="text-lg">42K</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form -->
+    <section id="order" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto order-form-container rounded-xl overflow-hidden shadow-2xl" data-aos="fade-up">
+                <div class="md:flex">
+                    <div class="md:w-1/2 p-8 md:p-12 bg-charcoal text-white">
+                        <h2 class="text-3xl font-bold font-heading mb-4">Ready to Organize Your Closet?</h2>
+                        <p class="mb-6">Join thousands of happy customers who transformed their closets with our premium organizer.</p>
+                        
+                        <div class="mb-8">
+                            <div class="flex items-end mb-2">
+                                <span class="text-xl line-through opacity-70 mr-4">Rp 230.000</span>
+                                <span class="text-3xl font-bold text-gold">Rp 188.000</span>
+                            </div>
+                            <div class="bg-gold text-black font-bold py-1 px-3 rounded-full inline-block">
+                                BUY 1 GET 1 FREE
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i data-feather="check-circle" class="text-gold mr-2"></i>
+                                <span>Free Shipping Nationwide</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-feather="check-circle" class="text-gold mr-2"></i>
+                                <span>30-Day Money Back Guarantee</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-feather="check-circle" class="text-gold mr-2"></i>
+                                <span>Secure Payment Processing</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <img src="https://via.placeholder.com/300x40?text=Payment+Methods" alt="Accepted payment methods" class="opacity-80">
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/2 p-8 md:p-12">
+                        <h3 class="text-2xl font-bold font-heading mb-6 text-center">Complete Your Order</h3>
+                        
+                        <!-- OrderOnline Embed Code -->
+                        <div class="ooef">
+                            <form class="orderonline-embed-form" data-username="mila" data-product-slug="foldable-jeans-organizer-for-closet" data-product-id="68b713dac1bca20e5d00ad46" id="oo-embed-form-foldable-jeans-organizer-for-closet-5327" data-origin="orderonline">
+                                <div class="ooef-loader">
+                                    <style>
+                                        .ooef-loader {
+                                            visibility: hidden;
+                                            opacity: 0;
+                                            position: absolute;
+                                            left: 0;
+                                            right: 0;
+                                            top: 0;
+                                            bottom: 0;
+                                            display: flex;
+                                            justify-content: center;
+                                            align-items: center;
+                                            flex-direction: column;
+                                            animation: ooLoadingIn 10s ease;
+                                            -webkit-animation: ooLoadingIn 10s ease;
+                                            animation-fill-mode: forwards;
+                                            overflow: hidden
+                                        }
+                                        @keyframes ooLoadingIn {
+                                            0% {
+                                                visibility: hidden;
+                                                opacity: 0
+                                            }
+                                            20% {
+                                                visibility: visible;
+                                                opacity: 0
+                                            }
+                                            100% {
+                                                visibility: visible;
+                                                opacity: 1
+                                            }
+                                        }
+                                        @-webkit-keyframes ooLoadingIn {
+                                            0% {
+                                                visibility: hidden;
+                                                opacity: 0
+                                            }
+                                            20% {
+                                                visibility: visible;
+                                                opacity: 0
+                                            }
+                                            100% {
+                                                visibility: visible;
+                                                opacity: 1
+                                            }
+                                        }
+                                        .ooef-loader>div,
+                                        .ooef-loader>div:after {
+                                            border-radius: 50%;
+                                            width: 2.5rem;
+                                            height: 2.5rem
+                                        }
+                                        .ooef-loader>div {
+                                            font-size: 10px;
+                                            position: relative;
+                                            text-indent: -9999em;
+                                            border: .25rem solid #f5f5f5;
+                                            border-left: .25rem solid #55c4cf;
+                                            -webkit-transform: translateZ(0);
+                                            -ms-transform: translateZ(0);
+                                            transform: translateZ(0);
+                                            -webkit-animation: ooLoading 1.1s infinite linear;
+                                            animation: ooLoading 1.1s infinite linear
+                                        }
+                                        .ooef-loader.error>div {
+                                            border-left: .25rem solid #ff4500;
+                                            animation-duration: 5s
+                                        }
+                                        @-webkit-keyframes ooLoading {
+                                            0% {
+                                                -webkit-transform: rotate(0);
+                                                transform: rotate(0)
+                                            }
+                                            100% {
+                                                -webkit-transform: rotate(360deg);
+                                                transform: rotate(360deg)
+                                            }
+                                        }
+                                        @keyframes ooLoading {
+                                            0% {
+                                                -webkit-transform: rotate(0);
+                                                transform: rotate(0)
+                                            }
+                                            100% {
+                                                -webkit-transform: rotate(360deg);
+                                                transform: rotate(360deg)
+                                            }
+                                        }
+                                    </style>
+                                    <div aria-live="polite" role="status">
+                                        <div>Loading...</div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <style>
+                            .orderonline-embed-form {
+                                font-family: 'Roboto', sans-serif;
+                            }
+                            .orderonline-embed-form .form-group {
+                                margin-bottom: 1.5rem;
+                            }
+                            .orderonline-embed-form label {
+                                display: block;
+                                margin-bottom: 0.5rem;
+                                font-weight: 500;
+                                color: #36454f;
+                            }
+                            .orderonline-embed-form input,
+                            .orderonline-embed-form select {
+                                width: 100%;
+                                padding: 0.75rem;
+                                border: 1px solid #e2e8f0;
+                                border-radius: 0.375rem;
+                                background-color: #f8fafc;
+                                transition: all 0.2s ease;
+                            }
+                            .orderonline-embed-form input:focus,
+                            .orderonline-embed-form select:focus {
+                                outline: none;
+                                border-color: #d4af37;
+                                box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+                                background-color: white;
+                            }
+                            .orderonline-embed-form .btn-primary {
+                                background: linear-gradient(45deg, #d4af37 0%, #f7e7ce 100%);
+                                color: #000;
+                                border: none;
+                                padding: 1rem;
+                                font-weight: 700;
+                                border-radius: 0.5rem;
+                                width: 100%;
+                                cursor: pointer;
+                                transition: all 0.3s ease;
+                            }
+                            .orderonline-embed-form .btn-primary:hover {
+                                transform: translateY(-2px);
+                                box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+                            }
+                            .orderonline-embed-form .product-title {
+                                font-family: 'Poppins', sans-serif;
+                                font-weight: 700;
+                                color: #36454f;
+                                font-size: 1.25rem;
+                                margin-bottom: 0.5rem;
+                            }
+                            .orderonline-embed-form .price {
+                                font-size: 1.5rem;
+                                font-weight: 700;
+                                color: #d4af37;
+                            }
+                            .orderonline-embed-form .original-price {
+                                text-decoration: line-through;
+                                color: #94a3b8;
+                                margin-right: 0.5rem;
+                            }
+                            .orderonline-embed-form .promo-badge {
+                                background-color: #d4af37;
+                                color: white;
+                                padding: 0.25rem 0.5rem;
+                                border-radius: 0.25rem;
+                                font-size: 0.75rem;
+                                font-weight: 700;
+                                display: inline-block;
+                                margin-left: 0.5rem;
+                            }
+                        </style>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-4xl font-bold font-heading mb-4">Frequently Asked Questions</h2>
+                <p class="text-lg max-w-2xl mx-auto">Everything you need to know about our Foldable Jeans Organizer</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto space-y-4" data-aos="fade-up">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex justify-between items-center cursor-pointer" onclick="toggleFAQ(1)">
+                        <h3 class="font-bold font-heading">How many jeans can the organizer hold?</h3>
+                        <i data-feather="chevron-down" class="transition-transform duration-300" id="faq-icon-1"></i>
+                    </div>
+                    <div class="mt-3 hidden" id="faq-content-1">
+                        <p class="text-gray-600">Our Foldable Jeans Organizer can comfortably hold up to 8 pairs of standard jeans. The innovative design allows you to store multiple pairs while keeping them neatly folded and easily accessible.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex justify-between items-center cursor-pointer" onclick="toggleFAQ(2)">
+                        <h3 class="font-bold font-heading">What are the dimensions of the organizer?</h3>
+                        <i data-feather="chevron-down" class="transition-transform duration-300" id="faq-icon-2"></i>
+                    </div>
+                    <div class="mt-3 hidden" id="faq-content-2">
+                        <p class="text-gray-600">When fully expanded, the organizer measures approximately 12 inches wide, 14 inches tall, and 10 inches deep. When folded flat for storage, it reduces to just 1.5 inches thick, making it incredibly space-efficient.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex justify-between items-center cursor-pointer" onclick="toggleFAQ(3)">
+                        <h3 class="font-bold font-heading">Is the organizer easy to clean?</h3>
+                        <i data-feather="chevron-down" class="transition-transform duration-300" id="faq-icon-3"></i>
+                    </div>
+                    <div class="mt-3 hidden" id="faq-content-3">
+                        <p class="text-gray-600">Yes! The organizer features a special stain-resistant coating. Simply wipe it down with a damp cloth when needed. For deeper cleaning, you can use mild soap and water. The material dries quickly and won't retain odors.</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex justify-between items-center cursor-pointer" onclick="toggleFAQ(4)">
+                        <h3 class="font-bold font-heading">How does the "Buy 1 Get 1 Free" offer work?</h3>
+                        <i data-feather="chevron-down" class="transition-transform duration-300" id="faq-icon-4"></i>
+                    </div>
+                    <div class="mt-3 hidden" id="faq-content-4">
+                        <p class="text-gray-600">When you purchase one Foldable Jeans Organizer at the discounted price of Rp 188.000, we'll automatically include a second organizer at no additional cost. This is a limited time offer, so don't miss out!</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex justify-between items-center cursor-pointer" onclick="toggleFAQ(5)">
+                        <h3 class="font-bold font-heading">What is your return policy?</h3>
+                        <i data-feather="chevron-down" class="transition-transform duration-300" id="faq-icon-5"></i>
+                    </div>
+                    <div class="mt-3 hidden" id="faq-content-5">
+                        <p class="text-gray-600">We offer a 30-day money back guarantee. If you're not completely satisfied with your purchase, simply contact our customer service within 30 days of receipt to initiate a return. We'll refund your purchase price (minus shipping) once we receive the returned item.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-16 bg-gold text-black">
+        <div class="container mx-auto px-6 text-center" data-aos="fade-up">
+            <h2 class="text-3xl md:text-4xl font-bold font-heading mb-6">Transform Your Closet Today</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Don't miss this limited time offer - organize your clothes with our premium Foldable Jeans Organizer</p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-4 mb-8">
+                <div class="text-center bg-black text-white py-3 px-6 rounded-full">
+                    <span class="line-through">Rp 230.000</span>
+                    <span class="ml-2 font-bold text-gold">Rp 188.000</span>
+                </div>
+                <div class="bg-white text-black font-bold py-3 px-6 rounded-full">
+                    BUY 1 GET 1 FREE
+                </div>
+            </div>
+            
+            <a href="#order" class="btn-gold text-black font-bold py-3 px-8 rounded-full text-lg inline-block">ORDER NOW <i data-feather="arrow-right" class="ml-2 inline"></i></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold font-heading mb-4 flex items-center">
+                        <i data-feather="box" class="mr-2 text-gold"></i>
+                        JeansOrganizer
+                    </h3>
+                    <p class="mb-4">Premium closet organization solutions designed to maximize your space and simplify your life.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-gold transition">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-gold transition">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-gold transition">
+                            <i data-feather="twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold font-heading mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#features" class="text-gray-400 hover:text-gold transition">Features</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-gold transition">Gallery</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-gold transition">Testimonials</a></li>
+                        <li><a href="#offer" class="text-gray-400 hover:text-gold transition">Special Offer</a></li>
+                        <li><a href="#order" class="text-gray-400 hover:text-gold transition">Order Now</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold font-heading mb-4">Support</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">FAQs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Shipping Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Return Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-gold transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold font-heading mb-4">Contact Info</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i data-feather="mail" class="mr-2 text-gold"></i>
+                            <span>support@jeansorganizer.com</span>
+                        </li>
+                         
+                        <li class="flex items-start">
+                            <i data-feather="map-pin" class="mr-2 text-gold"></i>
+                            <span>Jakarta, Indonesia</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
+                <p>&copy; 2023 JeansOrganizer. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky CTA (Mobile) -->
+    <div class="sticky-cta md:hidden">
+        <a href="#order" class="btn-gold text-black font-bold py-3 px-6 rounded-full shadow-lg flex items-center">
+            <i data-feather="shopping-cart" class="mr-2"></i>
+            ORDER NOW
+        </a>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Initialize Feather Icons
+        feather.replace();
+        
+        // Mobile Menu Toggle
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Countdown Timer
+        function updateCountdown() {
+            const now = new Date();
+            const endOfDay = new Date();
+            endOfDay.setHours(23, 59, 59, 999);
+            
+            const diff = endOfDay - now;
+            
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // FAQ Toggle
+        function toggleFAQ(index) {
+            const content = document.getElementById(`faq-content-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            
+            content.classList.toggle('hidden');
+            
+            if (content.classList.contains('hidden')) {
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        
+        // OrderOnline Embed Script
+        if (typeof xLogError != 'function') {
+            var xLogError = function (error) {
+                var req = new XMLHttpRequest();
+                var payload = JSON.stringify({
+                    url: document.location.href,
+                    line: error.line,
+                    stack: error.stack
+                });
+                var params = 'message=' + encodeURIComponent(error.name) + '&payload=' + encodeURIComponent(payload) + '&type=embed&level=error';
+                req.open('POST', 'https://api.orderonline.id/log', true);
+                req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+                req.send(params);
+            };
+        }
+        
+        try {
+            if (typeof xEmbedScript != 'function') {
+                var xEmbedScript = function () {
+                    !function(w, d, e, v, id, t, s) {
+                        if (d.getElementById(id)) return;
+                        t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                        s = d.getElementsByTagName(e)[0];
+                        s.parentNode.insertBefore(t, s);
+                    }(window, document, 'script', 'https://cdn.orderonline.id/js/embed-v2-slim.min.js?v=8.0.4', 'oo-embed-js');
+                };
+            }
+            
+            if (typeof xEmbedInit != 'function') {
+                var xEmbedInit = function (w, n) {
+                    if (w.ooe) return;
+                    n = w.ooe = function() {
+                        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                    };
+                    if (!w._ooe) w._ooe = n;
+                    n.push = n;n.loaded = !0;n.version = '8.0.4';n.queue = [];
+                };
+            }
+            
+            xEmbedInit(window);
+            ooe('setup', 'redirect', 'https://mila.orderonline.id');
+            ooe('init', '5f1a7b8fa9bf807da24d83bb', '68b713dac1bca20e5d00ad46', '68b713dac1bca20e5d00ad47', 'oo-embed-form-foldable-jeans-organizer-for-closet-5327', {
+                "mode":"page",
+                "action":"Klik untuk pemesanan",
+                "title":"Form Pemesanan",
+                "triggerPixel":true,
+                "triggerGtm":true
+            });
+            
+            if (!window.jQuery) {
+                !function(w, d, e, v, id, t, s) {
+                    if (d.getElementById(id)) return;
+                    t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                    t.addEventListener('load', xEmbedScript);
+                    s = d.getElementsByTagName(e)[0];
+                    s.parentNode.insertBefore(t, s);
+                }(window, document, 'script', 'https://cdn.orderonline.id/js/vendor/jquery.min.js', 'oo-embed-jquery');
+            } else {
+                xEmbedScript();
+            }
+        } catch (e) {
+            xLogError(e);
+            throw e;
+        }
+    </script>
+</body>
+</html>
